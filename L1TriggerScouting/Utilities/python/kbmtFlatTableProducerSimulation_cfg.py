@@ -12,6 +12,19 @@ selbx = ""
 
 Iter = False
 
+Corr = False
+
+if Corr:
+  corrPhi   = cms.vdouble(-0.59514803, -0.48229959, -0.37514584, -0.38901191, -0.32108205,  1.04851068, 0.59031127,  0.63723116, -0.08377291,  0.92968746,  0.83946792, -0.77652998)
+  corrEta   = cms.vdouble(-0.88924872, -0.35696988, -0.03268775,  0.88462755,  0.91915538)
+  corrNStub = cms.vdouble(-0.30855431,  0.52883375, -0.12513358)
+else:
+  corrPhi   = cms.vdouble(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+  corrEta   = cms.vdouble(0, 0, 0, 0, 0)
+  corrNStub = cms.vdouble(0, 0, 0)
+
+
+
 options.parseArguments()
 
 process = cms.Process( "DUMP", run3_2024_L1T )
@@ -93,9 +106,10 @@ bmtfKalmanTrackingSettings = cms.PSet(
   Iterative = cms.bool(Iter),
 
   #! Misalignment correction factors for the simulation
-  kCorrPhi   = cms.vdouble(-0.6656, -0.6024, -0.3866, -0.2583, -0.2103, 1.3810, 0.9261,  0.6841,  -0.1198, 0.6382,  0.9539, -0.6951),
-  kCorrEta   = cms.vdouble(-1.5380, -0.0875, -0.0833, 0.9894, 0.8721),
-  kCorrNStub = cms.vdouble(-0.438, 0.329, -0.109),
+
+  kCorrPhi   = corrPhi,
+  kCorrEta   = corrEta,
+  kCorrNStub = corrNStub,
 
   useNewQualityCalculation = cms.bool(False),
 )
@@ -152,15 +166,9 @@ bmtfKalmanTrackingOfflineSettings = cms.PSet(
   Iterative = cms.bool(Iter),
 
   #! Misalignment correction factors for the simulation
-  kCorrPhi   = cms.vdouble(-0.6656115789503491,  -0.6024211748377769,  -0.38664883470196904,0.02802301613413231,  -0.21031079826257004,  1.3810076416207244,0.926119139428978,  0.684088435972341,  0.3154056354069209,0.6381518398346407, 0.9539349815733138,  -0.6950778163658007),
-  kCorrEta   = cms.vdouble(-1.5380, -0.0875, -0.0833, 0.9894, 0.8721),
-  kCorrNStub = cms.vdouble(-0.438, 0.329, -0.109),
-
-  # kCorrPhi   = cms.vdouble(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-  # kCorrEta   = cms.vdouble(0, 0, 0, 0, 0),
-  # kCorrNStub = cms.vdouble(0, 0, 0),
-
-
+  kCorrPhi   = corrPhi,
+  kCorrEta   = corrEta,
+  kCorrNStub = corrNStub,
 
   useNewQualityCalculation = cms.bool(False),
 )

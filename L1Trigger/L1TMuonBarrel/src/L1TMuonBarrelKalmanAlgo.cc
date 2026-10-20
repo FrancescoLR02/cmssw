@@ -1505,7 +1505,7 @@ double L1TMuonBarrelKalmanAlgo::ptLUT(double K) {
 
   double FK = fabs(K);
 
-  if (FK < 9) FK = 9;
+  if (FK < 3) FK = 3;
   if (FK > 2047)
     FK = 2047.;
 
@@ -1521,7 +1521,7 @@ double L1TMuonBarrelKalmanAlgo::ptLUT(double K) {
     pt = 2.0 / FK;
 
   if (pt < 8) pt = 8;
-  if (pt > 2200) pt = 2200;
+  if (pt > 2000) pt = 2000;
 
   return pt;
 }
