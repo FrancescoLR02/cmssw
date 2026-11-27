@@ -1051,6 +1051,7 @@ std::pair<bool, L1MuKBMTrack> L1TMuonBarrelKalmanAlgo::chain(const L1MuKBMTCombi
         //set the coordinates at muon to include phi at station 2
         track.setCoordinatesAtMuon(track.curvatureAtMuon(), phiAtStation2, track.phiBAtMuon());
         track.setRank(rank(track));
+
         if (verbose_)
           printf("Floating point coordinates at vertex: pt=%f, eta=%f phi=%f\n", track.pt(), track.eta(), track.phi());
         pretracks.push_back(track);
@@ -1221,6 +1222,7 @@ double L1TMuonBarrelKalmanAlgo::BetaEstimation(const L1MuKBMTrack& track){
 }
 
 
+//Franceso: IMPORTANT In the analysis the second pass of the chain is never used. The scaling 1/beta^2 in the energy loss produces too much bkg. To be studied!
 std::pair<bool, L1MuKBMTrack> L1TMuonBarrelKalmanAlgo::IterativeChain(const L1MuKBMTCombinedStubRef& seed, const L1MuKBMTCombinedStubRefVector& stubs, int bx) {
 
   //First chain: repdoduce KBMTF
@@ -1498,6 +1500,9 @@ int L1TMuonBarrelKalmanAlgo::fp_product(float a, int b, uint bits) {
   //  return long(a*(1<<bits)*b)>>bits;
   return (long((a * (1 << bits)) * b)) >> bits;
 }
+
+
+
 //Corrected the missalignment
 double L1TMuonBarrelKalmanAlgo::ptLUT(double K) {
   int charge = (K >= 0) ? +1 : -1;

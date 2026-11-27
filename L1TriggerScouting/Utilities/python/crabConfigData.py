@@ -2,7 +2,7 @@ from CRABClient.UserUtilities import config
 config = config()
 
 
-config.General.requestName = 'modKBMTF_MissAlign_ScoutingSelection_2025_396985_7193'
+config.General.requestName = 'modKBMTF_MissAlign_ScoutingSelection_2025_395343_445'
 config.General.workArea = '/eos/user/f/flarover/crab_projects'
 config.General.transferOutputs = True
 config.General.transferLogs = False
@@ -15,8 +15,8 @@ config.JobType.allowUndistributedCMSSW = True
 #config.JobType.maxMemoryMB = 4000
 
 #config.Data.inputDataset = "/L1Scouting/Run2024G-v1/L1SCOUT"
-config.Data.inputDataset = "/L1ScoutingSelection/Run2025F-v1/L1SCOUT"
-config.Data.runRange = '396985-397193'
+config.Data.inputDataset = "/L1ScoutingSelection/Run2025D-v1/L1SCOUT"
+config.Data.runRange = '395343-395445'
 config.Data.inputDBS = "global"
 config.Data.splitting = 'Automatic'
 config.Data.lumiMask = 'https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Muon.json'
